@@ -1,4 +1,4 @@
-package org.taskLab;
+package taskLab;
 
 public class Task {
     private String name;

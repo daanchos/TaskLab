@@ -1,4 +1,4 @@
-package org.taskLab;
+package taskLab;
 
 public enum TaskStatus {
     DONE("Done"),
