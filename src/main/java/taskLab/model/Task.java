@@ -3,15 +3,27 @@ package taskLab.model;
 import taskLab.TaskStatus;
 
 public class Task {
+    private String id;
     private String name;
+    private String description;
     private TaskStatus status = TaskStatus.IN_PROGRESS;
-    private boolean isDone = false;
 
-    public Task(String name, TaskStatus status, boolean isDone) {
+    public Task(String id, String name, String description, TaskStatus status) {
+        this.id = id;
         this.name = name;
+        this.description = description;
         this.status = status;
-        this.isDone = isDone;
     }
 
+    public String getName() {
+        return name;
+    }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public TaskStatus getStatus() {
+        return status;
+    }
 }
