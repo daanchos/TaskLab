@@ -11,7 +11,7 @@ public class TaskLab {
         int id = 1;
         while (true) {
             System.out.println("""
-                               WELCOME
+                               Welcome to the TaskLab
                     1.Add Task
                     2.Delete Task
                     3.All Tasks
@@ -35,8 +35,9 @@ public class TaskLab {
                     System.out.print("Description (optional) :");
                     String description = scanner.nextLine();
                     if (description.isBlank()) {description = "Empty";}
-                    Task newTask = new Task(String.valueOf(id), name, description, TaskStatus.IN_PROGRESS);
-                    list.save(newTask);
+                    Task newTask = new Task(id, name, description, TaskStatus.IN_PROGRESS);
+                    list.save(id, newTask);
+                    id++;
                 }
                 case "3" -> {
                     System.out.println(list.print());

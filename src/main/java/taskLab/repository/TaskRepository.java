@@ -2,25 +2,24 @@ package taskLab.repository;
 
 import taskLab.model.Task;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
 
 public class TaskRepository implements Repository {
-    private List<Task> taskList = new ArrayList<>();
+    private HashMap<Integer, Task> taskList = new HashMap<>();
     @Override
-    public void save(Task task) {
-        taskList.add(task);
+    public void save(int id, Task task) {
+        taskList.put(id , task);
     }
     @Override
-    public List<Task> findAll() {
+    public HashMap<Integer, Task> findAll() {
         return taskList;
     }
     public StringBuilder print() {
         StringBuilder sb = new StringBuilder();
-        for (Task task : taskList) {
+        for (Task task : taskList.values()) {
             sb.append("[Name: " + task.getName() +
                     ", description: " + task.getDescription() +
-                    ", Status: " + task.getStatus().getDisplayName() + "]"
+                    ", Status: " + task.getStatus().getDisplayName() + "]\n"
             );
         }
         return sb;

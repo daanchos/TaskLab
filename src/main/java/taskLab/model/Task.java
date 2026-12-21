@@ -3,12 +3,12 @@ package taskLab.model;
 import taskLab.TaskStatus;
 
 public class Task {
-    private String id;
+    private int id;
     private String name;
     private String description;
     private TaskStatus status = TaskStatus.IN_PROGRESS;
 
-    public Task(String id, String name, String description, TaskStatus status) {
+    public Task(int id, String name, String description, TaskStatus status) {
         this.id = id;
         this.name = name;
         this.description = description;
