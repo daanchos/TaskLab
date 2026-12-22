@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface Repository {
-    void save(int id, Task task);
-    HashMap<Integer, Task> findAll();
+    Task save(int id, Task task);
+    List<Task> findAll();
+    Task findById(int id);
+    Task delete(int id);
 }

@@ -1,9 +1,7 @@
 package taskLab.model;
 
-import taskLab.TaskStatus;
-
 public class Task {
-    private int id;
+    private final int id;
     private String name;
     private String description;
     private TaskStatus status = TaskStatus.IN_PROGRESS;
@@ -13,6 +11,10 @@ public class Task {
         this.name = name;
         this.description = description;
         this.status = status;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getName() {
