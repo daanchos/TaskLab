@@ -2,7 +2,7 @@ package taskLab.model;
 
 public class Task {
     private final int id;
-    private String name;
+    private final String name;
     private String description;
     private TaskStatus status = TaskStatus.IN_PROGRESS;
 
@@ -27,5 +27,9 @@ public class Task {
 
     public TaskStatus getStatus() {
         return status;
+    }
+
+    public void setStatus(TaskStatus status) {
+        this.status = status;
     }
 }
