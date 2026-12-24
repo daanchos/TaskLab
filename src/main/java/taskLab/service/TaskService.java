@@ -4,6 +4,7 @@ import taskLab.model.TaskStatus;
 import taskLab.model.Task;
 import taskLab.repository.Repository;
 
+import java.util.List;
 import java.util.NoSuchElementException;
 
 /*
@@ -26,7 +27,12 @@ public class TaskService {
     public TaskService(Repository repository) {
         this.repository = repository;
     }
-    public Task addTask(int id, String name, String description) {
+
+    public List<Task> getAllTasks() {
+        return repository.findAll();
+    }
+
+    public void addTask(int id, String name, String description) {
         if(name.isBlank()) {
             throw new IllegalArgumentException("Name cannot be blank");
         }
@@ -34,20 +40,29 @@ public class TaskService {
             description = "Empty";
         }
         Task task = new Task(id, name, description, TaskStatus.IN_PROGRESS);
-        return repository.save(task);
+        repository.save(task);
     }
-    public Task deleteTask(Task task) {
+
+    public void deleteTask(int id) {
         if (repository.findAll().isEmpty()) {
-            throw new IllegalArgumentException("Task list is empty!");
+            throw new IllegalStateException("Task list is empty!");
         }
-        if(!repository.findAll().contains(task)) {
+        if(repository.findById(id) == null) {
             throw new NoSuchElementException("There is no such task!");
         }
-        return repository.delete(task.getId());
+        repository.delete(id);
     }
-    public Task completeTask(int id, TaskStatus status) {
+
+    public void completeTask(int id) {
         Task newTask = repository.findById(id);
-        newTask.setStatus(status);
-        return repository.save(newTask);
+        if (newTask == null) {
+            throw new NoSuchElementException("There is no such task!");
+        }
+        if (newTask.getStatus().equals(TaskStatus.DONE)) {
+            throw new IllegalStateException("This task is already done!");
+        }
+        newTask.setStatus(TaskStatus.DONE);
+        repository.save(newTask);
     }
+
 }

@@ -1,10 +1,9 @@
 package taskLab.repository;
 
 import taskLab.model.Task;
-import taskLab.model.TaskStatus;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 /*
@@ -17,27 +16,28 @@ import java.util.List;
  * Next step idea: a second implementation (FileTaskRepository) with the same interface.
  */
 public class TaskRepository implements Repository {
-    private HashMap<Integer, Task> taskList = new HashMap<>();
+    private LinkedHashMap<Integer, Task> taskList = new LinkedHashMap<>();
     @Override
     public Task save(Task task) {
         return taskList.put(task.getId(), task);
     }
+
     @Override
-    public Task delete(int id) {
-        return taskList.remove(id);
+    public void delete(int id) {
+        taskList.remove(id);
     }
+
     @Override
     public List<Task> findAll() {
         return new ArrayList<>(taskList.values());
     }
+
     @Override
     public Task findById(int id) {
         return  taskList.get(id);
     }
+
     public Task getTask(int i) {
         return taskList.get(i);
-    }
-    public void mark(int id, TaskStatus status) {
-        taskList.get(id).setStatus(status);
     }
 }

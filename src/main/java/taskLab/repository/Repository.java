@@ -18,5 +18,5 @@ public interface Repository {
     Task save(Task task);
     List<Task> findAll();
     Task findById(int id);
-    Task delete(int id);
+    void delete(int id);
 }

@@ -4,7 +4,6 @@ import taskLab.model.Task;
 import taskLab.model.TaskStatus;
 import taskLab.repository.TaskRepository;
 import taskLab.service.TaskService;
-
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -22,10 +21,10 @@ import java.util.Scanner;
  */
 
 public class TaskLab {
-    public static void print(TaskRepository taskList) {
+    public static void print(TaskService taskList) {
         StringBuilder sb = new StringBuilder();
         int count = 1;
-        for (Task task : taskList.findAll()) {
+        for (Task task : taskList.getAllTasks()) {
             sb.append(count + ". [Name: " + task.getName() +
                     ", description: " + task.getDescription() +
                     ", Status: " + task.getStatus().getDisplayName() + "]\n"
@@ -71,31 +70,47 @@ public class TaskLab {
                 case "2" -> {
                     try {
                         System.out.println("Choose which task to delete:");
-                        print(taskRepository);
+                        print(taskService);
                         int num = Integer.parseInt(scanner.nextLine());
-                        taskService.deleteTask(taskRepository.getTask(num));
-                        print(taskRepository);
+                        taskService.deleteTask(num);
+                        print(taskService);
                     }
-                    catch (IllegalArgumentException | NoSuchElementException e) {
+                    catch (IllegalStateException | NoSuchElementException e) {
                         System.out.println(e.getMessage());
                     }
                 }
                 case "3" -> {
-                    print(taskRepository);
-                    System.out.println("""
-                            What do you want to do?
-                            1.Mark the task as completed
-                            2.Delete the task
-                            """);
-                    String input3 = scanner.nextLine();
-                    switch (input3) {
-                        case "1" -> {
-                            System.out.println("Which task do you to complete?");
-                            print(taskRepository);
-                            int completeInput = Integer.parseInt(scanner.nextLine());
-                            taskService.completeTask(completeInput, TaskStatus.DONE);
+                    if (taskService.getAllTasks().isEmpty()) {
+                        System.out.println("Your task list is empty!");
+                    }
+                    else {
+                        print(taskService);
+                        System.out.println("""
+                                What do you want to do?
+                                1.Mark the task as completed
+                                2.Delete the task
+                                3.Back
+                                """);
+                        String input3 = scanner.nextLine();
+                        switch (input3) {
+                            case "1" -> {
+                                try {
+                                    System.out.println("Which task do you to complete?");
+                                    print(taskService);
+                                    int completeInput = Integer.parseInt(scanner.nextLine());
+                                    taskService.completeTask(completeInput);
+                                }
+                                catch (IllegalStateException | NoSuchElementException e) {
+                                    System.out.println(e.getMessage());
+                                }
+                            }
+                            case "3" -> {
+                            }
                         }
                     }
+                }
+                default -> {
+                    System.out.println("Choose correct option!");
                 }
             }
         }
