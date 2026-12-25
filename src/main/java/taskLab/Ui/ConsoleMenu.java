@@ -7,16 +7,16 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class ConsoleMenu {
-    private static TaskService taskService;
+    private TaskService taskService;
 
     public ConsoleMenu(TaskService taskService) {
         this.taskService = taskService;
     }
 
-    public static void print(TaskService taskList) {
+    public void print() {
         StringBuilder sb = new StringBuilder();
         int count = 1;
-        for (Task task : taskList.getAllTasks()) {
+        for (Task task : taskService.getAllTasks()) {
             sb.append(count + ". [Name: " + task.getName() +
                     ", description: " + task.getDescription() +
                     ", Status: " + task.getStatus().getDisplayName() +
@@ -27,7 +27,7 @@ public class ConsoleMenu {
         System.out.println(sb);
     }
 
-    public static int positionToId(TaskService taskService, int num) {
+    public int positionToId(int num) {
         return taskService.getAllTasks().get(num - 1).getId();
     }
 
@@ -62,10 +62,10 @@ public class ConsoleMenu {
                 case "2" -> {
                     try {
                         System.out.println("Choose which task to delete:");
-                        print(taskService);
+                        print();
                         int num = Integer.parseInt(scanner.nextLine());
-                        taskService.deleteTask(positionToId(taskService, num));
-                        print(taskService);
+                        taskService.deleteTask(positionToId(num));
+                        print();
                     } catch (IllegalStateException | NoSuchElementException e) {
                         System.out.println(e.getMessage());
                     }
@@ -74,7 +74,7 @@ public class ConsoleMenu {
                     if (taskService.getAllTasks().isEmpty()) {
                         System.out.println("Your task list is empty!");
                     } else {
-                        print(taskService);
+                        print();
                         System.out.println("""
                                 What do you want to do?
                                 1.Mark the task as completed
@@ -86,9 +86,9 @@ public class ConsoleMenu {
                             case "1" -> {
                                 try {
                                     System.out.println("Which task do you to complete?");
-                                    print(taskService);
+                                    print();
                                     int completeInput = Integer.parseInt(scanner.nextLine());
-                                    taskService.completeTask(positionToId(taskService, completeInput));
+                                    taskService.completeTask(positionToId(completeInput));
                                 } catch (IllegalStateException | NoSuchElementException e) {
                                     System.out.println(e.getMessage());
                                 }
