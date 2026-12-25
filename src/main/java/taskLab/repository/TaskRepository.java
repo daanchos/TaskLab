@@ -2,9 +2,7 @@ package taskLab.repository;
 
 import taskLab.model.Task;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
+import java.util.*;
 
 /*
  * IN-MEMORY implementation of Repository (backed by a Map inside).
@@ -17,9 +15,16 @@ import java.util.List;
  */
 public class TaskRepository implements Repository {
     private LinkedHashMap<Integer, Task> taskList = new LinkedHashMap<>();
+    private int maxId = 1;
     @Override
     public Task save(Task task) {
-        return taskList.put(task.getId(), task);
+        if (task.getId() == 0) {
+            task.setId(maxId);
+            maxId++;
+
+        }
+        taskList.put(task.getId(), task);
+        return taskList.get(task.getId());
     }
 
     @Override
@@ -34,10 +39,11 @@ public class TaskRepository implements Repository {
 
     @Override
     public Task findById(int id) {
-        return  taskList.get(id);
-    }
-
-    public Task getTask(int i) {
-        return taskList.get(i);
+        if (taskList.containsKey(id)) {
+            return taskList.get(id);
+        }
+        else {
+            throw new NoSuchElementException("No element with this id: " + id);
+        }
     }
 }

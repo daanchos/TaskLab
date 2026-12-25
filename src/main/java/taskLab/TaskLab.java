@@ -27,18 +27,21 @@ public class TaskLab {
         for (Task task : taskList.getAllTasks()) {
             sb.append(count + ". [Name: " + task.getName() +
                     ", description: " + task.getDescription() +
-                    ", Status: " + task.getStatus().getDisplayName() + "]\n"
+                    ", Status: " + task.getStatus().getDisplayName() +
+                    ", ID: " + task.getId() + "]\n"
             );
             count++;
         }
         System.out.println(sb);
+    }
+    public static int positionToId(TaskService taskService, int num) {
+        return taskService.getAllTasks().get(num - 1).getId();
     }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         TaskRepository taskRepository = new TaskRepository();
         TaskService taskService = new TaskService(taskRepository);
-        int id = 1;
         while (true) {
             System.out.println("""
                                Welcome to the TaskLab
@@ -60,8 +63,7 @@ public class TaskLab {
                         }
                         System.out.print("Description (optional) :");
                         String description = scanner.nextLine();
-                        taskService.addTask(id, name, description);
-                        id++;
+                        taskService.addTask(name, description);
                     }
                     catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
@@ -72,7 +74,7 @@ public class TaskLab {
                         System.out.println("Choose which task to delete:");
                         print(taskService);
                         int num = Integer.parseInt(scanner.nextLine());
-                        taskService.deleteTask(num);
+                        taskService.deleteTask(positionToId(taskService, num));
                         print(taskService);
                     }
                     catch (IllegalStateException | NoSuchElementException e) {
@@ -98,13 +100,16 @@ public class TaskLab {
                                     System.out.println("Which task do you to complete?");
                                     print(taskService);
                                     int completeInput = Integer.parseInt(scanner.nextLine());
-                                    taskService.completeTask(completeInput);
+                                    taskService.completeTask(positionToId(taskService, completeInput));
                                 }
                                 catch (IllegalStateException | NoSuchElementException e) {
                                     System.out.println(e.getMessage());
                                 }
                             }
                             case "3" -> {
+                            }
+                            default -> {
+                                System.out.println("Choose correct option!");
                             }
                         }
                     }

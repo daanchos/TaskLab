@@ -32,14 +32,14 @@ public class TaskService {
         return repository.findAll();
     }
 
-    public void addTask(int id, String name, String description) {
+    public void addTask(String name, String description) {
         if(name.isBlank()) {
             throw new IllegalArgumentException("Name cannot be blank");
         }
         if(description.isBlank()) {
             description = "Empty";
         }
-        Task task = new Task(id, name, description, TaskStatus.IN_PROGRESS);
+        Task task = new Task(name, description, TaskStatus.IN_PROGRESS);
         repository.save(task);
     }
 
@@ -47,17 +47,11 @@ public class TaskService {
         if (repository.findAll().isEmpty()) {
             throw new IllegalStateException("Task list is empty!");
         }
-        if(repository.findById(id) == null) {
-            throw new NoSuchElementException("There is no such task!");
-        }
         repository.delete(id);
     }
 
     public void completeTask(int id) {
         Task newTask = repository.findById(id);
-        if (newTask == null) {
-            throw new NoSuchElementException("There is no such task!");
-        }
         if (newTask.getStatus().equals(TaskStatus.DONE)) {
             throw new IllegalStateException("This task is already done!");
         }
