@@ -1,8 +1,8 @@
-package taskLab;
+package tasklab;
 
-import taskLab.Ui.ConsoleMenu;
-import taskLab.repository.TaskRepository;
-import taskLab.service.TaskService;
+import tasklab.Ui.ConsoleMenu;
+import tasklab.repository.FileTaskRepository;
+import tasklab.service.TaskService;
 
 
 /*
@@ -20,8 +20,8 @@ import taskLab.service.TaskService;
 
 public class TaskLab {
     public static void main(String[] args) {
-        TaskRepository taskRepository = new TaskRepository();
-        TaskService taskService = new TaskService(taskRepository);
+        FileTaskRepository fileTaskRepository = new FileTaskRepository();
+        TaskService taskService = new TaskService(fileTaskRepository);
         ConsoleMenu consoleMenu = new ConsoleMenu(taskService);
         consoleMenu.start();
     }

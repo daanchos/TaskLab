@@ -1,11 +1,10 @@
-package taskLab.service;
+package tasklab.service;
 
-import taskLab.model.TaskStatus;
-import taskLab.model.Task;
-import taskLab.repository.Repository;
+import tasklab.model.TaskStatus;
+import tasklab.model.Task;
+import tasklab.repository.Repository;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 /*
  * BUSINESS LOGIC layer.
@@ -58,5 +57,4 @@ public class TaskService {
         newTask.setStatus(TaskStatus.DONE);
         repository.save(newTask);
     }
-
 }

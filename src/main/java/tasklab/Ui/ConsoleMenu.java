@@ -1,8 +1,7 @@
-package taskLab.Ui;
+package tasklab.Ui;
 
-import taskLab.model.Task;
-import taskLab.service.TaskService;
-
+import tasklab.model.Task;
+import tasklab.service.TaskService;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -93,6 +92,17 @@ public class ConsoleMenu {
                                     System.out.println(e.getMessage());
                                 }
                             }
+                            case "2" -> {
+                                try {
+                                    System.out.println("Choose which task to delete:");
+                                    print();
+                                    int num = Integer.parseInt(scanner.nextLine());
+                                    taskService.deleteTask(positionToId(num));
+                                    print();
+                                } catch (IllegalStateException | NoSuchElementException e) {
+                                    System.out.println(e.getMessage());
+                                }
+                            }
                             case "3" -> {
                             }
                             default -> {
@@ -100,6 +110,11 @@ public class ConsoleMenu {
                             }
                         }
                     }
+                }
+                case "4" -> {
+                    System.out.println("Goodbye");
+                    return;
+
                 }
                 default -> {
                     System.out.println("Choose correct option!");

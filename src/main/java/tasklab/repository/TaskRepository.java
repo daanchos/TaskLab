@@ -1,6 +1,6 @@
-package taskLab.repository;
+package tasklab.repository;
 
-import taskLab.model.Task;
+import tasklab.model.Task;
 
 import java.util.*;
 
@@ -14,14 +14,14 @@ import java.util.*;
  * Next step idea: a second implementation (FileTaskRepository) with the same interface.
  */
 public class TaskRepository implements Repository {
-    private LinkedHashMap<Integer, Task> taskList = new LinkedHashMap<>();
-    private int maxId = 1;
+    protected LinkedHashMap<Integer, Task> taskList = new LinkedHashMap<>();
+    protected int maxId = 1;
+
     @Override
     public Task save(Task task) {
         if (task.getId() == 0) {
             task.setId(maxId);
             maxId++;
-
         }
         taskList.put(task.getId(), task);
         return taskList.get(task.getId());

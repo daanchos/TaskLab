@@ -1,4 +1,4 @@
-package taskLab.model;
+package tasklab.model;
 
 public enum TaskStatus {
     DONE("Done"),

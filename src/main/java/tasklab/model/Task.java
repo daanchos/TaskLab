@@ -1,4 +1,4 @@
-package taskLab.model;
+package tasklab.model;
 
 public class Task {
     private int id;

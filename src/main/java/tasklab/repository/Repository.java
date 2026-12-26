@@ -1,6 +1,6 @@
-package taskLab.repository;
+package tasklab.repository;
 
-import taskLab.model.Task;
+import tasklab.model.Task;
 
 import java.util.List;
 
